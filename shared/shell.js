@@ -37,6 +37,7 @@
     let activeTool = null;
     let fullscreenOrigin = null;
     let autoFullscreenInFlight = false;
+    let autoFullscreenPending = false;
 
     frames.forEach(function (frame) {
         frameByTool[frame.dataset.frame] = frame;
@@ -59,6 +60,7 @@
         if (active && autoFullscreenInFlight) {
             fullscreenOrigin = 'auto';
             autoFullscreenInFlight = false;
+            autoFullscreenPending = false;
         } else if (active && fullscreenOrigin !== 'auto') {
             fullscreenOrigin = 'manual';
         } else if (!active) {
@@ -75,6 +77,7 @@
             return;
         }
         fullscreenOrigin = 'manual';
+        autoFullscreenPending = false;
         const request = document.documentElement.requestFullscreen;
         if (request) request.call(document.documentElement).catch(function () {});
     }
@@ -85,10 +88,20 @@
         if (!request) return;
         autoFullscreenInFlight = true;
         fullscreenOrigin = 'auto';
+        autoFullscreenPending = true;
         request.call(document.documentElement).catch(function () {
             autoFullscreenInFlight = false;
             fullscreenOrigin = null;
         });
+    }
+
+    function requestQueuedAutoFullscreen(event) {
+        if (!autoFullscreenPending || document.fullscreenElement) return;
+        if (event && event.target && event.target.closest &&
+            event.target.closest('#fullscreen-toggle')) return;
+        if (!window.matchMedia('(orientation: portrait)').matches) {
+            enterAutoFullscreen();
+        }
     }
 
     function syncOrientationFullscreen() {
@@ -97,9 +110,11 @@
             if (document.fullscreenElement && fullscreenOrigin === 'auto') {
                 document.exitFullscreen().catch(function () {});
             }
+            autoFullscreenPending = false;
             return;
         }
 
+        setDrawer(false);
         const compactDevice =
             window.matchMedia('(pointer: coarse)').matches ||
             window.innerWidth <= 1000 ||
@@ -168,6 +183,8 @@
 
     fullscreenToggle.addEventListener('click', toggleFullscreen);
     document.addEventListener('fullscreenchange', updateFullscreenButton);
+    document.addEventListener('pointerdown', requestQueuedAutoFullscreen, true);
+    document.addEventListener('keydown', requestQueuedAutoFullscreen, true);
     const orientationMedia = window.matchMedia('(orientation: portrait)');
     if (orientationMedia.addEventListener) {
         orientationMedia.addEventListener('change', syncOrientationFullscreen);
@@ -184,6 +201,17 @@
             }
         };
         frame.addEventListener('load', markLoaded);
+        frame.addEventListener('load', function () {
+            try {
+                frame.contentDocument.addEventListener(
+                    'pointerdown',
+                    requestQueuedAutoFullscreen,
+                    true
+                );
+            } catch (error) {
+                // Cross-origin or detached frames cannot receive this fallback.
+            }
+        });
         if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
             markLoaded();
         }

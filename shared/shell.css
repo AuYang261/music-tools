@@ -447,7 +447,7 @@ a:focus-visible {
     }
 }
 
-@media (max-width: 1000px), (max-height: 600px) {
+@media (max-width: 1000px), (max-height: 600px), (pointer: coarse) and (orientation: landscape) {
     .shell {
         display: block;
     }
