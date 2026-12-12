@@ -19,7 +19,8 @@
         streak: 0,
         bestStreak: 0,
         responseTotal: 0,
-        questionStartedAt: 0
+        questionStartedAt: 0,
+        lastAttemptAt: 0
     };
 
     let audioContext = null;
@@ -226,6 +227,7 @@
         state.question = candidate;
         state.locked = false;
         state.questionStartedAt = performance.now();
+        state.lastAttemptAt = state.questionStartedAt;
         elements.hintChip.hidden = !state.hint;
         elements.hintChip.textContent = state.hint ? '提示：' + candidate.letter : '';
         resetAnswerButtons();
@@ -282,40 +284,41 @@
 
     function answer(letter) {
         if (state.locked || !state.question) return;
-        state.locked = true;
 
-        const elapsed = performance.now() - state.questionStartedAt;
+        const now = performance.now();
+        const elapsed = now - state.lastAttemptAt;
         const isCorrect = letter === state.question.letter;
         const selectedButton = elements.answers.find(function (button) {
             return button.dataset.answer === letter;
         });
-        const correctButton = elements.answers.find(function (button) {
-            return button.dataset.answer === state.question.letter;
+        document.querySelectorAll('[data-answer].is-wrong').forEach(function (button) {
+            button.classList.remove('is-wrong');
         });
 
         state.attempted += 1;
         state.responseTotal += elapsed;
         if (isCorrect) {
+            state.locked = true;
             state.correct += 1;
             state.streak += 1;
             state.bestStreak = Math.max(state.bestStreak, state.streak);
             saveBestStreak();
             selectedButton.classList.add('is-correct');
             flashFeedback('正确，这个音是 ' + state.question.letter + ' · 听一遍答案音', 'correct');
+            elements.answers.forEach(function (button) {
+                button.disabled = true;
+            });
+            playCurrentNote();
+            nextQuestionTimer = setTimeout(newQuestion, 760);
         } else {
+            state.locked = false;
             state.streak = 0;
             selectedButton.classList.add('is-wrong');
-            correctButton.classList.add('is-correct');
-            flashFeedback('这次是 ' + state.question.letter + '，答案已标出并播放', 'wrong');
+            state.lastAttemptAt = now;
+            flashFeedback('错误，再试一次', 'wrong');
         }
 
-        elements.answers.forEach(function (button) {
-            button.disabled = true;
-        });
         updateMetrics();
-        playCurrentNote();
-
-        nextQuestionTimer = setTimeout(newQuestion, isCorrect ? 760 : 1150);
     }
 
     function selectClef(clef) {
