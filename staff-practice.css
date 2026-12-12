@@ -238,53 +238,6 @@ button:focus-visible {
     line-height: 1;
 }
 
-.shortcut-panel {
-    margin-top: 24px;
-    padding: 15px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.17);
-}
-
-.shortcut-label {
-    color: var(--accent);
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.shortcut-panel p {
-    margin: 7px 0 10px;
-    color: var(--muted);
-    font-size: 0.75rem;
-    line-height: 1.5;
-}
-
-.shortcut-panel strong {
-    color: var(--text);
-}
-
-.shortcut-row {
-    display: flex;
-    gap: 4px;
-}
-
-kbd {
-    display: grid;
-    flex: 1;
-    min-width: 22px;
-    height: 23px;
-    place-items: center;
-    border: 1px solid var(--line-strong);
-    border-bottom-width: 2px;
-    border-radius: 5px;
-    background: var(--card-raised);
-    color: #cbd4da;
-    font-family: inherit;
-    font-size: 0.65rem;
-}
-
 .staff-legend {
     display: flex;
     flex-wrap: wrap;
@@ -660,10 +613,6 @@ kbd {
         margin-top: 18px;
     }
 
-    .shortcut-panel {
-        grid-column: 1 / span 2;
-    }
-
     .staff-legend {
         align-self: end;
         justify-content: flex-end;
@@ -739,7 +688,6 @@ kbd {
         white-space: nowrap;
     }
 
-    .shortcut-panel,
     .staff-legend,
     .field-note {
         display: none;
