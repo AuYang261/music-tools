@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090c0f">
+    <title>五线谱音名训练 | Music Tools</title>
+    <link rel="stylesheet" href="staff-practice.css">
+    <script src="staff-notes.js" defer></script>
+    <script src="staff-practice.js" defer></script>
+</head>
+
+<body>
+    <main class="staff-app">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">SCORE READING / 01</p>
+                <h1>五线谱音名训练</h1>
+                <p class="intro">看清谱号与音高，用按键快速说出自然音名。</p>
+            </div>
+            <div class="header-actions" aria-label="训练选项">
+                <button class="utility-button is-active" id="sound-toggle" type="button"
+                    aria-pressed="true">声音 开</button>
+                <button class="utility-button" id="hint-toggle" type="button"
+                    aria-pressed="false">音名提示</button>
+                <button class="utility-button" id="reset-stats" type="button">重新开始</button>
+            </div>
+        </header>
+
+        <div class="practice-layout">
+            <aside class="control-card" aria-labelledby="settings-title">
+                <div class="card-heading">
+                    <span class="step-index">01</span>
+                    <div>
+                        <h2 id="settings-title">训练设置</h2>
+                        <p>调整后立即生成新题</p>
+                    </div>
+                </div>
+
+                <fieldset class="setting-group">
+                    <legend>谱号</legend>
+                    <div class="segmented segmented--clef">
+                        <button class="segment is-active" type="button" data-clef="treble"
+                            aria-pressed="true"><span class="clef-mark">𝄞</span>高音谱号</button>
+                        <button class="segment" type="button" data-clef="bass"
+                            aria-pressed="false"><span class="clef-mark">𝄢</span>低音谱号</button>
+                        <button class="segment" type="button" data-clef="mixed"
+                            aria-pressed="false"><span class="clef-mark">𝄞𝄢</span>混合</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="setting-group">
+                    <legend>音域</legend>
+                    <div class="segmented">
+                        <button class="segment is-active" type="button" data-difficulty="basic"
+                            aria-pressed="true">基础</button>
+                        <button class="segment" type="button" data-difficulty="extended"
+                            aria-pressed="false">扩展加线</button>
+                    </div>
+                    <p class="field-note" id="range-note">谱表内与单条加线音</p>
+                </fieldset>
+
+                <div class="shortcut-panel">
+                    <span class="shortcut-label">键盘</span>
+                    <p>直接按 <strong>C D E F G A B</strong></p>
+                    <div class="shortcut-row" aria-hidden="true">
+                        <kbd>C</kbd><kbd>D</kbd><kbd>E</kbd><kbd>F</kbd><kbd>G</kbd><kbd>A</kbd><kbd>B</kbd>
+                    </div>
+                </div>
+
+                <div class="staff-legend" aria-label="谱表图例">
+                    <span><i class="legend-line"></i>五线谱</span>
+                    <span><i class="legend-note"></i>当前音符</span>
+                </div>
+            </aside>
+
+            <section class="practice-card" aria-labelledby="question-title">
+                <div class="question-header">
+                    <div>
+                        <p class="eyebrow">CURRENT NOTE</p>
+                        <h2 id="question-title">这是哪个音？</h2>
+                    </div>
+                    <div class="question-tools">
+                        <span class="context-pill"><strong id="clef-name">高音谱号</strong><span
+                                id="range-name">基础</span></span>
+                        <button class="icon-button" id="repeat-sound" type="button"
+                            aria-label="播放当前音" title="播放当前音">
+                            <span aria-hidden="true">▶</span> 听音
+                        </button>
+                    </div>
+                </div>
+
+                <div class="staff-stage">
+                    <svg id="staff-svg" viewBox="0 0 700 280" role="img"
+                        aria-label="高音谱号五线谱待识别音符">
+                        <g id="staff-content"></g>
+                    </svg>
+                    <div class="hint-chip" id="hint-chip" hidden></div>
+                </div>
+
+                <div class="feedback" id="feedback" aria-live="polite">选择一个音名</div>
+
+                <div class="answer-piano" role="group" aria-label="钢琴键盘音名选项">
+                    <div class="piano-keybed">
+                        <button class="piano-key piano-key--white answer-button" type="button" data-answer="C"
+                            aria-label="C 白键"><span>C</span></button>
+                        <button class="piano-key piano-key--white answer-button" type="button" data-answer="D"
+                            aria-label="D 白键"><span>D</span></button>
+                        <button class="piano-key piano-key--white answer-button" type="button" data-answer="E"
+                            aria-label="E 白键"><span>E</span></button>
+                        <button class="piano-key piano-key--white answer-button" type="button" data-answer="F"
+                            aria-label="F 白键"><span>F</span></button>
+                        <button class="piano-key piano-key--white answer-button" type="button" data-answer="G"
+                            aria-label="G 白键"><span>G</span></button>
+                        <button class="piano-key piano-key--white answer-button" type="button" data-answer="A"
+                            aria-label="A 白键"><span>A</span></button>
+                        <button class="piano-key piano-key--white answer-button" type="button" data-answer="B"
+                            aria-label="B 白键"><span>B</span></button>
+
+                        <button class="piano-key piano-key--black" type="button" data-accidental="C#"
+                            data-left="14.2857" aria-label="升 C，本练习不包含变化音" disabled></button>
+                        <button class="piano-key piano-key--black" type="button" data-accidental="D#"
+                            data-left="28.5714" aria-label="升 D，本练习不包含变化音" disabled></button>
+                        <button class="piano-key piano-key--black" type="button" data-accidental="F#"
+                            data-left="57.1428" aria-label="升 F，本练习不包含变化音" disabled></button>
+                        <button class="piano-key piano-key--black" type="button" data-accidental="G#"
+                            data-left="71.4285" aria-label="升 G，本练习不包含变化音" disabled></button>
+                        <button class="piano-key piano-key--black" type="button" data-accidental="A#"
+                            data-left="85.7142" aria-label="升 A，本练习不包含变化音" disabled></button>
+                    </div>
+                    <p class="piano-caption">白键答题 · 本练习不含升降音</p>
+                </div>
+
+                <div class="metrics" aria-label="本次训练统计">
+                    <div class="metric">
+                        <span class="metric-label">答题</span>
+                        <strong id="attempted">0</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">正确率</span>
+                        <strong id="accuracy">--</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">连击</span>
+                        <strong id="streak">0</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">最佳</span>
+                        <strong id="best-streak">0</strong>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">平均反应</span>
+                        <strong id="average-time">--</strong>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="page-footer">
+            <span>自然音 · 不含升降号</span>
+            <span>答错后会显示正确音名，短暂停顿后自动出题</span>
+        </footer>
+    </main>
+</body>
+
+</html>
