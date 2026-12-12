@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#090c0f">
     <title>Music Lab | 音乐练习工具</title>
-    <link rel="stylesheet" href="shared/shell.css?v=2">
-    <script src="shared/shell.js?v=2" defer></script>
+    <link rel="stylesheet" href="shared/shell.css?v=3">
+    <script src="shared/shell.js?v=3" defer></script>
 </head>
 
 <body>
@@ -96,6 +96,7 @@
                 </div>
                 <div class="appbar-actions">
                     <span class="connection-state"><i aria-hidden="true"></i>READY</span>
+                    <button class="fullscreen-toggle" id="fullscreen-toggle" type="button">⛶ 全屏</button>
                     <a class="standalone-link" id="open-standalone" href="staff-practice.html" target="_blank"
                         rel="noopener">新窗口打开</a>
                 </div>
@@ -107,7 +108,7 @@
                     <span>正在载入工具</span>
                 </div>
                 <iframe class="tool-frame is-active" data-frame="staff" title="五线谱音名训练"
-                    src="staff-practice.html?v=shortcut-remove-1" allow="autoplay; fullscreen" loading="eager"></iframe>
+                    src="staff-practice.html?v=bottom-fix-1" allow="autoplay; fullscreen" loading="eager"></iframe>
                 <iframe class="tool-frame" data-frame="theory" title="音程与调性练习" src="theory_practice.html"
                     allow="autoplay; fullscreen" loading="eager" aria-hidden="true" tabindex="-1"></iframe>
                 <iframe class="tool-frame" data-frame="rhythm" title="专业节奏训练器"

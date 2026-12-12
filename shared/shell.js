@@ -28,6 +28,7 @@
     const workspace = document.querySelector('.workspace');
     const currentLabel = document.getElementById('current-tool-label');
     const standalone = document.getElementById('open-standalone');
+    const fullscreenToggle = document.getElementById('fullscreen-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     const sidebarScrim = document.getElementById('sidebar-scrim');
     const links = Array.from(document.querySelectorAll('[data-tool]'));
@@ -49,6 +50,29 @@
         document.body.classList.toggle('drawer-open', open);
         mobileMenu.setAttribute('aria-expanded', String(open));
         mobileMenu.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+    }
+
+    function updateFullscreenButton() {
+        const active = Boolean(document.fullscreenElement);
+        fullscreenToggle.textContent = active ? '⛶ 退出全屏' : '⛶ 全屏';
+        fullscreenToggle.setAttribute('aria-label', active ? '退出全屏' : '进入全屏');
+    }
+
+    function requestTheoryFullscreen(toolId) {
+        const compactTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.innerHeight < 600;
+        if (toolId === 'theory' && compactTouchDevice && !document.fullscreenElement) {
+            const request = document.documentElement.requestFullscreen;
+            if (request) request.call(document.documentElement).catch(function () {});
+        }
+    }
+
+    function toggleFullscreen() {
+        if (document.fullscreenElement) {
+            document.exitFullscreen().catch(function () {});
+            return;
+        }
+        const request = document.documentElement.requestFullscreen;
+        if (request) request.call(document.documentElement).catch(function () {});
     }
 
     function updateChrome(toolId) {
@@ -105,9 +129,14 @@
     links.forEach(function (link) {
         link.addEventListener('click', function (event) {
             event.preventDefault();
-            renderTool(link.dataset.tool, true);
+            const toolId = link.dataset.tool;
+            renderTool(toolId, true);
+            requestTheoryFullscreen(toolId);
         });
     });
+
+    fullscreenToggle.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', updateFullscreenButton);
 
     frames.forEach(function (frame) {
         const markLoaded = function () {
@@ -149,4 +178,5 @@
         window.history.replaceState({ tool: initialTool }, '', window.location.href);
     }
     renderTool(initialTool || defaultTool, false);
+    updateFullscreenButton();
 }());

@@ -629,6 +629,10 @@ button:focus-visible {
         margin-bottom: 8px;
     }
 
+    .page-header .eyebrow {
+        display: none;
+    }
+
     .page-header h1 {
         font-size: 1.45rem;
     }
@@ -644,6 +648,7 @@ button:focus-visible {
     }
 
     .utility-button {
+        min-height: 34px;
         min-width: 0;
         padding: 0 7px;
         font-size: 0.7rem;
@@ -726,12 +731,22 @@ button:focus-visible {
         min-height: 0;
     }
 
+    .staff-stage {
+        min-height: 100px;
+    }
+
+    .feedback {
+        min-height: 34px;
+        margin: 6px 0;
+        padding: 6px 8px;
+    }
+
     .answer-piano {
-        padding: 6px 6px 5px;
+        padding: 4px 6px;
     }
 
     .piano-keybed {
-        height: 92px;
+        height: 82px;
     }
 
     .piano-key--white {
@@ -748,8 +763,8 @@ button:focus-visible {
     }
 
     .metrics {
-        margin-top: 9px;
-        padding-top: 9px;
+        margin-top: 6px;
+        padding-top: 6px;
     }
 
     .metric {
@@ -765,9 +780,7 @@ button:focus-visible {
     }
 
     .page-footer {
-        display: block;
-        padding: 13px 5px 0;
-        line-height: 1.6;
+        display: none;
     }
 
     .page-footer span:last-child {
