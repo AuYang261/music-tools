@@ -196,6 +196,162 @@
             background: var(--target);
         }
 
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            height: 100dvh;
+        }
+
+        .page {
+            display: flex;
+            height: 100%;
+            max-width: none;
+            flex-direction: column;
+            padding: 10px 14px;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            position: static;
+            flex: 0 0 auto;
+            padding-bottom: 6px;
+        }
+
+        h1 {
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .interval-buttons {
+            grid-template-columns: repeat(11, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .interval-btn {
+            min-width: 0;
+            padding: 6px 3px;
+            font-size: 0.7rem;
+        }
+
+        .hint {
+            margin: 5px 0 7px;
+            font-size: 0.72rem;
+        }
+
+        .grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .group-section {
+            min-width: 0;
+            padding: 7px;
+            overflow: hidden;
+        }
+
+        .group-title {
+            margin-bottom: 5px;
+            font-size: 0.76rem;
+        }
+
+        .group-grid {
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 5px;
+        }
+
+        .card {
+            min-width: 0;
+            padding: 6px;
+        }
+
+        .title {
+            margin-bottom: 5px;
+            font-size: 0.75rem;
+        }
+
+        .mini-keyboard {
+            height: 58px;
+            padding: 3px;
+        }
+
+        .mini-key {
+            width: 12px;
+            height: 52px;
+        }
+
+        .mini-key.black {
+            width: 7px;
+            height: 33px;
+            margin-left: -3.5px;
+            margin-right: -3.5px;
+        }
+
+        .legend {
+            flex: 0 0 auto;
+            margin-top: 5px;
+            font-size: 0.68rem;
+        }
+
+        @media (max-width: 700px) {
+            .page {
+                padding: 8px;
+            }
+
+            .interval-buttons {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .group-grid {
+                grid-template-columns: 1fr;
+                gap: 3px;
+            }
+
+            .card {
+                padding: 3px;
+            }
+
+            .group-section {
+                padding: 5px;
+            }
+
+            .group-title {
+                margin-bottom: 3px;
+                font-size: 0.7rem;
+            }
+
+            .title {
+                margin-bottom: 2px;
+                font-size: 0.68rem;
+            }
+
+            .mini-keyboard {
+                height: 36px;
+                padding: 1px;
+            }
+
+            .mini-key {
+                width: 8px;
+                height: 32px;
+            }
+
+            .mini-key.black {
+                width: 5px;
+                height: 21px;
+                margin-left: -2.5px;
+                margin-right: -2.5px;
+            }
+        }
+
     </style>
 </head>
 

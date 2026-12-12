@@ -188,6 +188,106 @@
             color: #bdc3c7;
         }
 
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            height: 100dvh;
+            box-sizing: border-box;
+            padding: 8px;
+            justify-content: flex-start;
+        }
+
+        .container {
+            max-width: 1100px;
+        }
+
+        h1 {
+            margin: 2px 0 4px;
+            font-size: 1.25rem;
+        }
+
+        .container > p {
+            margin: 4px 0 0;
+            font-size: 0.8rem;
+        }
+
+        #pattern-section {
+            margin-top: 8px;
+            padding: 6px;
+        }
+
+        #pattern-selector {
+            grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+            gap: 6px;
+        }
+
+        .pattern-btn {
+            min-height: 64px;
+            aspect-ratio: auto;
+            padding: 5px;
+        }
+
+        .pattern-icon svg {
+            height: 30px;
+        }
+
+        .pattern-name {
+            margin-top: 4px;
+            font-size: 0.76rem;
+        }
+
+        #controls-bar,
+        #hit-bar {
+            margin-top: 8px;
+            padding: 6px;
+        }
+
+        #controls-bar {
+            gap: 10px;
+        }
+
+        #controls-bar label,
+        #controls-bar input,
+        #controls-bar button {
+            padding: 6px;
+            font-size: 0.86rem;
+        }
+
+        #hit-bar button {
+            padding: 10px 72px;
+            border-radius: 14px;
+        }
+
+        #hit-bar button.active {
+            padding-left: 78px;
+            padding-right: 78px;
+        }
+
+        canvas {
+            display: block;
+            width: min(100%, 600px);
+            height: auto;
+            max-height: 250px;
+            margin: 8px auto 0;
+        }
+
+        #stats-container {
+            margin-top: 6px;
+            padding: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.45em;
+        }
+
+        .stat-label {
+            font-size: 0.74rem;
+        }
+
     </style>
 </head>
 

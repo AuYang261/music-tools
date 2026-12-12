@@ -26,9 +26,10 @@ html {
 
 body {
     min-width: 280px;
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
     margin: 0;
+    overflow: hidden;
     color: var(--text);
     background:
         radial-gradient(circle at 82% 2%, rgba(0, 212, 255, 0.1), transparent 33rem),
@@ -48,14 +49,18 @@ button:focus-visible {
 
 .staff-app {
     width: min(1480px, 100%);
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
     margin: 0 auto;
     padding: clamp(20px, 3vw, 42px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .page-header {
     display: flex;
+    flex: 0 0 auto;
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
@@ -116,6 +121,8 @@ button:focus-visible {
 
 .practice-layout {
     display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
     grid-template-columns: minmax(255px, 0.34fr) minmax(0, 1fr);
     gap: 18px;
     align-items: stretch;
@@ -131,6 +138,7 @@ button:focus-visible {
 
 .control-card {
     padding: 22px;
+    overflow: hidden;
 }
 
 .card-heading {
@@ -307,13 +315,17 @@ kbd {
 }
 
 .practice-card {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    min-height: 0;
     padding: clamp(18px, 3vw, 30px);
     overflow: hidden;
 }
 
 .question-header {
     display: flex;
+    flex: 0 0 auto;
     align-items: flex-start;
     justify-content: space-between;
     gap: 18px;
@@ -352,6 +364,8 @@ kbd {
 }
 
 .staff-stage {
+    flex: 1 1 auto;
+    min-height: 170px;
     position: relative;
     margin: 17px 0 0;
     border: 1px solid rgba(255, 255, 255, 0.065);
@@ -367,9 +381,9 @@ kbd {
 #staff-svg {
     display: block;
     width: 100%;
-    max-height: 310px;
-    aspect-ratio: 2.5 / 1;
-    min-height: 190px;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
 }
 
 .staff-line {
@@ -425,6 +439,7 @@ kbd {
 }
 
 .feedback {
+    flex: 0 0 auto;
     min-height: 40px;
     margin: 13px 0 10px;
     border: 1px solid transparent;
@@ -449,6 +464,8 @@ kbd {
 }
 
 .answer-piano {
+    flex: 0 0 auto;
+    width: 100%;
     max-width: 740px;
     margin: 0 auto;
     border: 1px solid rgba(255, 255, 255, 0.075);
@@ -565,6 +582,7 @@ kbd {
 }
 
 .metrics {
+    flex: 0 0 auto;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     margin-top: 18px;
@@ -605,7 +623,7 @@ kbd {
 }
 
 .page-footer {
-    display: flex;
+    display: none;
     justify-content: space-between;
     gap: 20px;
     padding: 16px 3px 0;
@@ -624,6 +642,7 @@ kbd {
     }
 
     .practice-layout {
+        grid-template-rows: auto minmax(0, 1fr);
         grid-template-columns: 1fr;
     }
 
@@ -653,12 +672,12 @@ kbd {
 
 @media (max-width: 620px) {
     .staff-app {
-        padding: 15px 12px 22px;
+        padding: 10px 12px 12px;
     }
 
     .page-header {
-        gap: 15px;
-        margin-bottom: 15px;
+        gap: 8px;
+        margin-bottom: 8px;
     }
 
     .page-header h1 {
@@ -666,8 +685,7 @@ kbd {
     }
 
     .intro {
-        font-size: 0.8rem;
-        line-height: 1.5;
+        display: none;
     }
 
     .header-actions {
@@ -683,8 +701,24 @@ kbd {
     }
 
     .control-card {
-        display: block;
-        padding: 17px;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .card-heading {
+        display: none;
+    }
+
+    .setting-group {
+        min-width: 0;
+        margin-top: 0;
+    }
+
+    .setting-group legend {
+        margin-bottom: 5px;
+        font-size: 0.66rem;
     }
 
     .segmented {
@@ -700,29 +734,39 @@ kbd {
         min-width: 0;
         flex-direction: column;
         gap: 5px;
-        padding: 8px 3px;
+        padding: 5px 3px;
         text-align: center;
         white-space: nowrap;
     }
 
     .shortcut-panel,
-    .staff-legend {
+    .staff-legend,
+    .field-note {
         display: none;
     }
 
     .practice-card {
-        padding: 16px 11px 14px;
+        padding: 10px 10px 9px;
     }
 
     .question-header {
         align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 10px;
+        flex-wrap: nowrap;
+        gap: 8px;
         padding: 0 5px;
     }
 
+    .question-header .eyebrow {
+        display: none;
+    }
+
+    .question-header h2 {
+        font-size: 1rem;
+    }
+
     .question-tools {
-        width: 100%;
+        width: auto;
+        flex: 0 0 auto;
         justify-content: space-between;
     }
 
@@ -731,8 +775,7 @@ kbd {
     }
 
     #staff-svg {
-        min-height: 168px;
-        aspect-ratio: 2.15 / 1;
+        min-height: 0;
     }
 
     .answer-piano {
@@ -757,8 +800,8 @@ kbd {
     }
 
     .metrics {
-        margin-top: 13px;
-        padding-top: 13px;
+        margin-top: 9px;
+        padding-top: 9px;
     }
 
     .metric {
@@ -780,6 +823,30 @@ kbd {
     }
 
     .page-footer span:last-child {
+        display: none;
+    }
+}
+
+@media (max-height: 760px) {
+    .staff-app {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+
+    .page-header {
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .eyebrow {
+        margin-bottom: 3px;
+    }
+
+    .intro {
         display: none;
     }
 }
