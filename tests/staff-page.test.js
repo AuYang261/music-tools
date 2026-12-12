@@ -22,7 +22,7 @@ assert(html.includes('id="repeat-sound"'));
 assert(html.includes('id="feedback"'));
 assert(html.includes('aria-live="polite"'));
 assert(html.includes('src="staff-notes.js"'));
-assert(html.includes('href="staff-practice.css"'));
+assert(/href="staff-practice\.css(?:\?[^"]+)?"/.test(html));
 assert(html.includes('class="answer-piano"'));
 
 const answers = [...html.matchAll(/data-answer="([A-G])"/g)].map(match => match[1]);
