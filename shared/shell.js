@@ -35,6 +35,8 @@
     const frames = Array.from(document.querySelectorAll('[data-frame]'));
     const frameByTool = {};
     let activeTool = null;
+    let fullscreenOrigin = null;
+    let autoFullscreenInFlight = false;
 
     frames.forEach(function (frame) {
         frameByTool[frame.dataset.frame] = frame;
@@ -54,16 +56,17 @@
 
     function updateFullscreenButton() {
         const active = Boolean(document.fullscreenElement);
+        if (active && autoFullscreenInFlight) {
+            fullscreenOrigin = 'auto';
+            autoFullscreenInFlight = false;
+        } else if (active && fullscreenOrigin !== 'auto') {
+            fullscreenOrigin = 'manual';
+        } else if (!active) {
+            fullscreenOrigin = null;
+            autoFullscreenInFlight = false;
+        }
         fullscreenToggle.textContent = active ? '⛶ 退出全屏' : '⛶ 全屏';
         fullscreenToggle.setAttribute('aria-label', active ? '退出全屏' : '进入全屏');
-    }
-
-    function requestTheoryFullscreen(toolId) {
-        const compactTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.innerHeight < 600;
-        if (toolId === 'theory' && compactTouchDevice && !document.fullscreenElement) {
-            const request = document.documentElement.requestFullscreen;
-            if (request) request.call(document.documentElement).catch(function () {});
-        }
     }
 
     function toggleFullscreen() {
@@ -71,8 +74,37 @@
             document.exitFullscreen().catch(function () {});
             return;
         }
+        fullscreenOrigin = 'manual';
         const request = document.documentElement.requestFullscreen;
         if (request) request.call(document.documentElement).catch(function () {});
+    }
+
+    function enterAutoFullscreen() {
+        if (document.fullscreenElement) return;
+        const request = document.documentElement.requestFullscreen;
+        if (!request) return;
+        autoFullscreenInFlight = true;
+        fullscreenOrigin = 'auto';
+        request.call(document.documentElement).catch(function () {
+            autoFullscreenInFlight = false;
+            fullscreenOrigin = null;
+        });
+    }
+
+    function syncOrientationFullscreen() {
+        const portrait = window.matchMedia('(orientation: portrait)').matches;
+        if (portrait) {
+            if (document.fullscreenElement && fullscreenOrigin === 'auto') {
+                document.exitFullscreen().catch(function () {});
+            }
+            return;
+        }
+
+        const compactDevice =
+            window.matchMedia('(pointer: coarse)').matches ||
+            window.innerWidth <= 1000 ||
+            window.innerHeight <= 600;
+        if (compactDevice) enterAutoFullscreen();
     }
 
     function updateChrome(toolId) {
@@ -131,12 +163,18 @@
             event.preventDefault();
             const toolId = link.dataset.tool;
             renderTool(toolId, true);
-            requestTheoryFullscreen(toolId);
         });
     });
 
     fullscreenToggle.addEventListener('click', toggleFullscreen);
     document.addEventListener('fullscreenchange', updateFullscreenButton);
+    const orientationMedia = window.matchMedia('(orientation: portrait)');
+    if (orientationMedia.addEventListener) {
+        orientationMedia.addEventListener('change', syncOrientationFullscreen);
+    } else if (orientationMedia.addListener) {
+        orientationMedia.addListener(syncOrientationFullscreen);
+    }
+    window.addEventListener('orientationchange', syncOrientationFullscreen);
 
     frames.forEach(function (frame) {
         const markLoaded = function () {
@@ -179,4 +217,5 @@
     }
     renderTool(initialTool || defaultTool, false);
     updateFullscreenButton();
+    window.setTimeout(syncOrientationFullscreen, 250);
 }());

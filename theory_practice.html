@@ -43,23 +43,37 @@
         }
 
         #orientation-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--bg-dark);
-            z-index: 9999;
+            position: static;
+            width: auto;
+            height: auto;
+            flex: 0 0 auto;
             display: none;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
             justify-content: center;
+            gap: 7px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.18);
+            border-radius: 8px;
+            background: rgba(0, 212, 255, 0.07);
+            padding: 6px 10px;
+            color: var(--accent);
+            font-size: 0.72rem;
+            z-index: 1;
         }
 
         @media (orientation: portrait) {
             #orientation-overlay {
                 display: flex;
             }
+        }
+
+        #orientation-overlay p {
+            margin: 0;
+        }
+
+        .orientation-icon {
+            font-size: 0.95rem;
         }
 
         .container {
@@ -492,23 +506,189 @@
             }
         }
 
+        @media (orientation: portrait) {
+            .container {
+                --white-key-h: clamp(92px, 16vh, 126px);
+                --white-key-w: clamp(24px, 6.2vw, 34px);
+                max-width: 760px;
+                padding: 10px;
+            }
+
+            header {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .top-ctrl {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 5px;
+            }
+
+            .tool-btn {
+                min-height: 30px;
+                padding: 4px 8px;
+                font-size: 0.68rem;
+            }
+
+            .mode-selector {
+                margin-left: auto;
+                padding: 3px;
+            }
+
+            .mode-btn {
+                padding: 5px 10px;
+                font-size: 0.72rem;
+            }
+
+            .chip-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 4px;
+            }
+
+            .chip-content {
+                padding: 6px 2px;
+                font-size: 0.7rem;
+            }
+
+            .question-area {
+                min-height: 78px;
+            }
+
+            .question-text {
+                font-size: 1.4rem;
+            }
+
+            .keyboard-wrapper {
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+
+            .key.black {
+                width: calc(var(--white-key-w) * 0.56);
+                height: calc(var(--white-key-h) * 0.62);
+                margin-left: calc(var(--white-key-w) * -0.28);
+                margin-right: calc(var(--white-key-w) * -0.28);
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 560px) {
+            .container {
+                --white-key-h: 72px;
+                --white-key-w: 32px;
+                padding: 5px 12px;
+                overflow: hidden;
+            }
+
+            #orientation-overlay {
+                display: none;
+            }
+
+            header {
+                align-items: center;
+                flex-direction: row;
+                gap: 8px;
+                margin-bottom: 4px;
+            }
+
+            header h1 {
+                font-size: 0.95rem;
+            }
+
+            .top-ctrl {
+                flex-wrap: nowrap;
+                gap: 4px;
+            }
+
+            .tool-btn {
+                min-height: 26px;
+                padding: 3px 7px;
+                font-size: 0.65rem;
+            }
+
+            #btn-memory-page,
+            #btn-fullscreen {
+                display: none;
+            }
+
+            .mode-selector {
+                padding: 2px;
+            }
+
+            .mode-btn {
+                padding: 4px 9px;
+                font-size: 0.7rem;
+            }
+
+            #ref-panel.open {
+                max-height: 90px;
+            }
+
+            .chip-grid {
+                grid-template-columns: repeat(11, minmax(0, 1fr));
+                gap: 3px;
+                margin-bottom: 0;
+            }
+
+            .chip-content {
+                padding: 4px 1px;
+                font-size: 0.64rem;
+            }
+
+            .question-area {
+                min-height: 34px;
+                flex-grow: 0;
+                margin-top: 2px;
+            }
+
+            .feedback {
+                height: 0.7rem;
+                margin-bottom: 0;
+                font-size: 0.64rem;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .keyboard-wrapper {
+                flex: 1 1 auto;
+                align-items: center;
+                padding-top: 0;
+                overflow: hidden;
+            }
+
+            .piano {
+                height: calc(var(--white-key-h) + 8px);
+                padding: 4px;
+            }
+
+            .key.black {
+                width: 20px;
+                height: 46px;
+                margin-left: -10px;
+                margin-right: -10px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-    <div id="orientation-overlay">
-        <span style="font-size: 3rem;">🔄</span>
-        <p>请旋转手机至横屏模式</p>
-    </div>
-
     <div class="container" id="app-container">
+        <div id="orientation-overlay">
+            <span class="orientation-icon">↻</span>
+            <p>横屏效果更佳，竖屏也可继续练习</p>
+        </div>
         <header>
             <h1 onclick="location.reload()">PIANO FLOW</h1>
             <div class="top-ctrl">
                 <button class="tool-btn" id="btn-ref" onclick="toggleRef()">📚 助记手册</button>
-                <button class="tool-btn" onclick="location.href='interval_memory.html'">🧠 助记专页</button>
-                <button class="tool-btn" onclick="toggleFullScreen()">⛶ 全屏</button>
+                <button class="tool-btn" id="btn-memory-page"
+                    onclick="location.href='interval_memory.html'">🧠 助记专页</button>
+                <button class="tool-btn" id="btn-fullscreen" onclick="toggleFullScreen()">⛶ 全屏</button>
                 <button class="tool-btn active" id="btn-root" onclick="toggleRootHighlight()">🎯 根音高亮</button>
                 <div class="mode-selector">
                     <button class="mode-btn active" id="btn-interval" onclick="switchMainMode('interval')">音程</button>

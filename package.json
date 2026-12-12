@@ -4,7 +4,7 @@
   "private": true,
   "description": "Static music practice tools with a unified sidebar workspace",
   "scripts": {
-    "test": "node tests/staff-notes.test.js && node tests/staff-page.test.js && node tests/tool-shell.test.js && node tests/fit-screen.test.js",
+    "test": "node tests/staff-notes.test.js && node tests/staff-page.test.js && node tests/tool-shell.test.js && node tests/fit-screen.test.js && node tests/orientation-ui.test.js",
     "check": "node --check staff-notes.js && node --check staff-practice.js && node --check shared/shell.js"
   }
 }

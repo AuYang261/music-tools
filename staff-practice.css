@@ -87,6 +87,18 @@ button:focus-visible {
     font-size: 0.92rem;
 }
 
+.orientation-tip {
+    display: none;
+    width: fit-content;
+    margin: 7px 0 0;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(0, 212, 255, 0.07);
+    padding: 3px 8px;
+    color: var(--accent);
+    font-size: 0.66rem;
+}
+
 .header-actions {
     display: flex;
     flex-wrap: wrap;
@@ -809,6 +821,144 @@ button:focus-visible {
 
     .intro {
         display: none;
+    }
+}
+
+@media (orientation: portrait) and (max-width: 1000px) {
+    .orientation-tip {
+        display: inline-flex;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .staff-app {
+        padding: 6px 10px;
+    }
+
+    .page-header {
+        display: none;
+    }
+
+    .practice-layout {
+        height: 100%;
+        grid-template-columns: 180px minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .control-card {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+        overflow-y: auto;
+    }
+
+    .card-heading,
+    .field-note,
+    .staff-legend {
+        display: none;
+    }
+
+    .setting-group {
+        margin: 0;
+    }
+
+    .setting-group legend {
+        margin-bottom: 4px;
+        font-size: 0.62rem;
+    }
+
+    .segmented--clef {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .segment {
+        min-height: 28px;
+        padding: 3px 5px;
+        font-size: 0.66rem;
+    }
+
+    .segmented--clef .segment {
+        grid-template-columns: 22px 1fr;
+    }
+
+    .practice-card {
+        min-height: 0;
+        padding: 7px 9px;
+    }
+
+    .question-header {
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 0 2px;
+    }
+
+    .question-header .eyebrow {
+        display: none;
+    }
+
+    .question-header h2 {
+        font-size: 0.95rem;
+    }
+
+    .question-tools {
+        width: auto;
+        gap: 4px;
+    }
+
+    .context-pill,
+    .icon-button {
+        min-height: 28px;
+        padding: 0 7px;
+        font-size: 0.64rem;
+    }
+
+    .staff-stage {
+        min-height: 80px;
+        margin-top: 3px;
+    }
+
+    .feedback {
+        min-height: 24px;
+        margin: 3px 0;
+        padding: 2px 6px;
+        font-size: 0.68rem;
+    }
+
+    .answer-piano {
+        padding: 2px 4px;
+    }
+
+    .piano-keybed {
+        height: 56px;
+    }
+
+    .piano-key--white {
+        padding-bottom: 4px;
+    }
+
+    .piano-key--white span {
+        font-size: 0.6rem;
+    }
+
+    .piano-caption {
+        display: none;
+    }
+
+    .metrics {
+        margin-top: 3px;
+        padding-top: 3px;
+    }
+
+    .metric-label {
+        font-size: 0.52rem;
+    }
+
+    .metric strong {
+        font-size: 0.76rem;
     }
 }
 

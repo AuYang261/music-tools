@@ -43,7 +43,6 @@ assert(js.includes('history.replaceState'));
 assert(js.includes('popstate'));
 assert(js.includes('Escape'));
 assert(js.includes('requestFullscreen'));
-assert(js.includes("toolId === 'theory'"));
 assert(!html.includes('https://'));
 
 console.log('tool-shell: all assertions passed');
