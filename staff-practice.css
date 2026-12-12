@@ -296,6 +296,10 @@ button:focus-visible {
     gap: 18px;
 }
 
+.landscape-settings {
+    display: none;
+}
+
 .question-header h2 {
     font-size: clamp(1.12rem, 2vw, 1.45rem);
 }
@@ -841,18 +845,13 @@ button:focus-visible {
 
     .practice-layout {
         height: 100%;
-        grid-template-columns: 180px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr);
-        gap: 8px;
+        gap: 0;
     }
 
     .control-card {
-        display: flex;
-        min-height: 0;
-        flex-direction: column;
-        gap: 8px;
-        padding: 8px;
-        overflow-y: auto;
+        display: none;
     }
 
     .card-heading,
@@ -914,6 +913,44 @@ button:focus-visible {
         min-height: 28px;
         padding: 0 7px;
         font-size: 0.64rem;
+    }
+
+    .landscape-settings {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 5px;
+        margin: 4px 2px 0;
+    }
+
+    .landscape-settings__label {
+        color: var(--muted);
+        font-size: 0.58rem;
+    }
+
+    .landscape-settings__group {
+        display: flex;
+        gap: 2px;
+        padding: 2px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .landscape-segment {
+        min-height: 23px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        padding: 2px 7px;
+        color: var(--muted);
+        font-size: 0.62rem;
+        cursor: pointer;
+    }
+
+    .landscape-segment.is-active {
+        background: var(--accent-soft);
+        color: var(--accent);
     }
 
     .staff-stage {

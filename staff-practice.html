@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#090c0f">
     <title>五线谱音名训练 | Music Tools</title>
-    <link rel="stylesheet" href="staff-practice.css?v=orientation-ui-1">
+    <link rel="stylesheet" href="staff-practice.css?v=landscape-full-1">
     <script src="staff-notes.js" defer></script>
     <script src="staff-practice.js?v=retry-1" defer></script>
 </head>
@@ -81,6 +81,25 @@
                             aria-label="播放当前音" title="播放当前音">
                             <span aria-hidden="true">▶</span> 听音
                         </button>
+                    </div>
+                </div>
+
+                <div class="landscape-settings" aria-label="横屏训练设置">
+                    <span class="landscape-settings__label">谱号</span>
+                    <div class="landscape-settings__group">
+                        <button class="landscape-segment is-active" type="button" data-clef="treble"
+                            aria-pressed="true">高音</button>
+                        <button class="landscape-segment" type="button" data-clef="bass"
+                            aria-pressed="false">低音</button>
+                        <button class="landscape-segment" type="button" data-clef="mixed"
+                            aria-pressed="false">混合</button>
+                    </div>
+                    <span class="landscape-settings__label">音域</span>
+                    <div class="landscape-settings__group">
+                        <button class="landscape-segment is-active" type="button" data-difficulty="basic"
+                            aria-pressed="true">基础</button>
+                        <button class="landscape-segment" type="button" data-difficulty="extended"
+                            aria-pressed="false">扩展</button>
                     </div>
                 </div>
 

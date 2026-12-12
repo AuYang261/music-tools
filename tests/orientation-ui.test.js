@@ -22,6 +22,7 @@ assert(theory.includes('@media (orientation: landscape)'));
 assert(theory.includes('.piano .key:nth-child(n + 13)'));
 
 assert(staffHtml.includes('class="orientation-tip"'));
+assert(staffHtml.includes('class="landscape-settings"'));
 assert(staffCss.includes('@media (orientation: landscape) and (max-height: 500px)'));
 assert(fs.readFileSync(path.join(root, 'shared', 'shell.css'), 'utf8')
     .includes('(pointer: coarse) and (orientation: landscape)'));
